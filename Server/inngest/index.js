@@ -12,8 +12,8 @@ const syncUserCreation = inngest.createFunction(
       event.data;
     const userData = {
       _id: id,
-      email: email_addresses[0].email_address,
-      name: first_name + " " + last_name,
+      email: email_addresses?.[0]?.email_address ?? "",
+      name: [first_name, last_name].filter(Boolean).join(" "),
       image: image_url,
     };
     await User.create(userData);
@@ -24,7 +24,7 @@ const syncUserCreation = inngest.createFunction(
 const syncUserDeletion = inngest.createFunction(
   { id: "delete-user-with-clerk", triggers: { event: "clerk/user.deleted" } },
   async ({ event }) => {
-    const {} = event.data;
+    const { id } = event.data;
     await User.findByIdAndDelete(id);
   },
 );
@@ -37,8 +37,8 @@ const syncUserUpdation = inngest.createFunction(
       event.data;
     const userData = {
       _id: id,
-      email: email_addresses[0].email_address,
-      name: first_name + " " + last_name,
+      email: email_addresses?.[0]?.email_address ?? "",
+      name: [first_name, last_name].filter(Boolean).join(" "),
       image: image_url,
     };
     await User.findByIdAndUpdate(id, userData);
