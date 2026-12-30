@@ -20,7 +20,13 @@ app.use(cors());
 app.use(clerkMiddleware());
 
 // API routes
-app.get("/", (req, res) => res.send("Server is Live"));
+app.get("/", (req, res) => {
+  res.send(`
+    <body style="margin:0;background:#000;color:#00a88f;font:12px monospace;padding:16px">
+      Server is Live!
+    </body>
+  `);
+});
 app.use("/api/inngest", serve({ client: inngest, functions }));
 
 app.listen(PORT, () => console.log(`Server Started at port ${PORT}`));
